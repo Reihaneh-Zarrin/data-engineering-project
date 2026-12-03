@@ -1,0 +1,44 @@
+===== DATE =====
+Thu Dec  3 14:58:56 +0330 2026
+
+===== DOCKER COMPOSE STATUS =====
+NAME           IMAGE                           COMMAND                  SERVICE        CREATED          STATUS          PORTS
+broker         apache/kafka:4.4.0              "/__cacert_entrypoin…"   broker         3 days ago       Up 44 minutes   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+starrocks-be   mohaymen-project-starrocks-be   "/opt/entrypoint.sh …"   starrocks-be   41 minutes ago   Up 41 minutes   0.0.0.0:8040->8040/tcp, [::]:8040->8040/tcp
+starrocks-fe   mohaymen-project-starrocks-fe   "/opt/entrypoint.sh …"   starrocks-fe   44 minutes ago   Up 44 minutes   0.0.0.0:8030->8030/tcp, [::]:8030->8030/tcp, 0.0.0.0:9020->9020/tcp, [::]:9020->9020/tcp, 0.0.0.0:9030->9030/tcp, [::]:9030->9030/tcp
+
+===== COMPOSE SERVICES =====
+broker
+spark
+starrocks-fe
+starrocks-be
+
+===== PROJECT FILES =====
+./Accept:
+./GET
+./Host:
+./User-Agent:
+./data/changes.csv
+./data/customers.csv
+./data/final_orders/._SUCCESS.crc
+./data/final_orders/.part-00000-d737a0eb-9db5-45ab-8e74-4e0fed67bc94-c000.csv.crc
+./data/final_orders/_SUCCESS
+./data/final_orders/part-00000-d737a0eb-9db5-45ab-8e74-4e0fed67bc94-c000.csv
+./data/orders.csv
+./data/products.csv
+./docker-compose.yml
+./scripts/build_final_orders.py
+./scripts/check_data.py
+./scripts/kafka_connector_test.py
+./scripts/publish_changes.py
+./scripts/publish_orders.py
+./scripts/read_kafka.py
+./scripts/spark_reports.py
+./scripts/spark_test.py
+./scripts/validate_data.py
+./scripts/verify_final_orders.py
+./starrocks/be/Dockerfile
+./starrocks/fe/Dockerfile
+
+===== GIT STATUS =====
+Git repository not initialized

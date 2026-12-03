@@ -1,0 +1,37 @@
+# StarRocks runtime files (large binaries and libraries)
+/starrocks/fe/*
+!/starrocks/fe/Dockerfile
+
+/starrocks/be/*
+!/starrocks/be/Dockerfile
+
+# OCI image archive
+/starrocks-fe-oci/
+
+# Generated data and temporary files
+/data/final_orders/
+/spark-warehouse/
+*.crc
+
+# Logs
+*.log
+logs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment and editor files
+.env
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Accidental files
+/Accept:
+/GET
+/Host:
+/User-Agent:
