@@ -44,6 +44,8 @@ CSV input files
                                     |
                                     v
                          Results comparison
+```
+
 ## Project Structure
 
 ```text
@@ -61,7 +63,8 @@ mohaymen-project/
 │   ├── read_kafka.py
 │   ├── build_final_orders.py
 │   ├── verify_final_orders.py
-│   └── spark_reports.py
+│   ├── spark_reports.py
+│   └── prepare_starrocks.sh
 ├── sql/
 ├── starrocks/
 │   ├── fe/
@@ -69,12 +72,14 @@ mohaymen-project/
 ├── evidence/
 ├── docker-compose.yml
 └── README.md
+```
 
-Pipeline Steps
+## Pipeline Steps
+
 1. Validate the input CSV files and their record counts.
 2. Validate customer and product references using Spark.
-3. Publish the initial order records to the Kafka orders topic.
-4. Publish order change events to the order-changes topic.
+3. Publish the initial order records to the Kafka `orders` topic.
+4. Publish order change events to the `order-changes` topic.
 5. Read both Kafka topics with Spark.
 6. Reconstruct the final order state by applying updates, inserts, and deletes.
 7. Save the final dataset as CSV.
@@ -92,6 +97,7 @@ Pipeline Steps
 | Order changes | 42 |
 
 The change events consist of:
+
 - 24 updates
 - 12 deletes
 - 6 inserts
@@ -109,6 +115,7 @@ The change events consist of:
 ## Analytical Reports
 
 The pipeline generates reports for:
+
 - Total order amount by status
 - Total order amount by customer city
 - Total order amount by product and category
@@ -121,25 +128,34 @@ Start the services:
 
 ```bash
 docker compose up -d
-
+```
 
 Check service status:
-docker compose ps
 
+```bash
+docker compose ps
+```
 
 Connect to StarRocks:
-mysql -h 127.0.0.1 -P 9030 -u root
 
+```bash
+mysql -h 127.0.0.1 -P 9030 -u root
+```
 
 Select the project database:
+
+```sql
 USE mohaymen;
+```
 
+## StarRocks Setup
 
-StarRocks Setup
 The FE and BE Docker images are built from the official StarRocks 4.0.3 Ubuntu distribution.
 
-The large StarRocks runtime files are excluded from version control. A preparation script will be provided to download and extract the official distribution before building the images from a fresh checkout.
-Notes
+The large StarRocks runtime files are excluded from version control. The `scripts/prepare_starrocks.sh` script downloads and extracts the official distribution so the required files can be prepared after cloning the repository.
+
+## Notes
+
 - The project runs locally using Docker Compose.
 - StarRocks uses one FE and one BE.
 - Replication is configured to 1 for the single-backend environment.
